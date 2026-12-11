@@ -8,6 +8,7 @@
 </head>
 <body>
 
+    <!-- cabeçalho -->
     <header class="topo">
         <div class="topo-conteudo">
             <div class="marca">
@@ -26,6 +27,7 @@
             </label>
         </div>
 
+        <!-- abas -->
         <nav class="abas" aria-label="Seções">
             <button class="aba ativa" data-aba="aba-brasil">Panorama Brasil</button>
             <button class="aba" data-aba="aba-estados">Comparar estados</button>
@@ -36,8 +38,10 @@
 
     <main class="conteudo">
 
+        <!-- aviso de erro -->
         <div id="aviso-geral" class="mensagem erro escondido"></div>
 
+        <!-- aba 1: Panorama Brasil -->
         <section id="aba-brasil" class="secao">
             <div class="secao-cabecalho">
                 <div>
@@ -56,12 +60,14 @@
                 </label>
             </div>
 
+            <!-- cards das etapas -->
             <div id="cards-brasil" class="grade-3"></div>
 
             <h3 class="titulo-bloco">Quantos estados atingiram a meta?</h3>
             <div id="resumo-estados" class="grade-3"></div>
         </section>
 
+        <!-- aba 2: Comparar estados -->
         <section id="aba-estados" class="secao escondido">
             <div class="secao-cabecalho">
                 <div>
@@ -79,10 +85,12 @@
                 </label>
             </div>
 
+            <!-- siglas dos estados -->
             <div id="chips-uf" class="chips"></div>
 
             <div id="cards-estados" class="grade-comparacao"></div>
 
+            <!-- ranking -->
             <div class="painel">
                 <div class="painel-topo">
                     <h3>Ranking dos estados</h3>
@@ -110,6 +118,7 @@
             </div>
         </section>
 
+        <!-- aba 3: Comparar cidades -->
         <section id="aba-municipios" class="secao escondido">
             <div class="secao-cabecalho">
                 <div>
@@ -126,6 +135,7 @@
                 </label>
             </div>
 
+            <!-- busca de cidade -->
             <form id="form-municipio" class="busca-municipio">
                 <select id="select-uf-municipio" aria-label="Estado"></select>
                 <input type="text" id="input-municipio" list="lista-municipios"
@@ -138,6 +148,7 @@
             <div id="cards-municipios" class="grade-comparacao"></div>
         </section>
 
+        <!-- aba 4: Sobre o IDEB -->
         <section id="aba-sobre" class="secao escondido">
             <h2>O que é o IDEB?</h2>
             <div class="grade-2">
@@ -187,10 +198,12 @@
         </section>
     </main>
 
+    <!-- rodapé -->
     <footer class="rodape">
         Fonte dos dados: MEC/INEP — IDEB 2005–2023 · Projeto Integrador — HTML, CSS e JavaScript
     </footer>
 
+    <!-- scripts -->
     <script src="js/util.js"></script>
     <script src="js/api.js"></script>
     <script src="js/componentes.js"></script>

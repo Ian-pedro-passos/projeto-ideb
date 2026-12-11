@@ -1,3 +1,4 @@
+// o que o usuário escolheu na tela
 const estado = {
     ano: 2023,
     abaAtiva: "aba-brasil",
@@ -15,9 +16,11 @@ const estado = {
     ],
 };
 
+// máximo de cards na comparação
 const MAXIMO_COMPARACAO = 4;
 const CHAVE_ARMAZENAMENTO = "ideb-cidades-comparadas";
 
+// elementos do HTML
 const elementos = {
     selectAno: document.getElementById("select-ano"),
     abas: document.querySelectorAll(".aba"),
@@ -41,10 +44,12 @@ const elementos = {
     cardsMunicipios: document.getElementById("cards-municipios"),
 };
 
+// só os 27 estados (sem Brasil e regiões)
 function listarEstados(dados) {
     return dados.lugares.filter((lugar) => lugar.tipo === "uf");
 }
 
+// mensagens de carregando e de erro
 function mensagemCarregando(texto) {
     return `<div class="mensagem carregando"><span class="girando"></span>${texto}</div>`;
 }
@@ -52,6 +57,7 @@ function mensagemErro(texto) {
     return `<div class="mensagem erro">${texto}</div>`;
 }
 
+// maior nota de cada etapa (etiqueta "maior")
 function calcularMaiores(listaDeDadosDaRede) {
     const maiores = {};
     ETAPAS.forEach((etapa) => {
@@ -63,6 +69,7 @@ function calcularMaiores(listaDeDadosDaRede) {
     return maiores;
 }
 
+// ---------- aba Panorama Brasil ----------
 async function renderizarBrasil() {
     const dados = await buscarEstados();
     const brasil = dados.lugares.find((lugar) => lugar.id === "BR");
@@ -96,6 +103,7 @@ async function renderizarBrasil() {
     }).join("");
 }
 
+// ---------- aba Comparar estados ----------
 async function renderizarEstados() {
     const dados = await buscarEstados();
     const estados = listarEstados(dados);
@@ -126,6 +134,7 @@ async function renderizarEstados() {
     renderizarRanking(estados);
 }
 
+// ranking dos estados com busca
 function renderizarRanking(estados) {
     elementos.botoesEtapaRanking.innerHTML = ETAPAS.map((etapa) => {
         const ativo = etapa.sigla === estado.etapaRanking ? "ativo" : "";
@@ -162,6 +171,7 @@ function renderizarRanking(estados) {
         : filtradas.map(criarLinhaRanking).join("");
 }
 
+// ---------- aba Comparar cidades ----------
 async function renderizarMunicipios() {
     if (estado.cidades.length === 0) {
         elementos.cardsMunicipios.innerHTML = '<p class="vazio">Nenhuma cidade na comparação. Busque uma cidade acima.</p>';
@@ -195,6 +205,7 @@ async function renderizarMunicipios() {
     }
 }
 
+// sugestões do campo de cidade
 async function carregarSugestoesDeCidades() {
     elementos.inputMunicipio.value = "";
     elementos.inputMunicipio.placeholder = "Carregando cidades...";
@@ -212,6 +223,7 @@ async function carregarSugestoesDeCidades() {
     }
 }
 
+// botão Adicionar
 async function adicionarCidade(evento) {
     evento.preventDefault();
     elementos.mensagemMunicipio.innerHTML = "";
@@ -251,6 +263,7 @@ async function adicionarCidade(evento) {
     renderizarMunicipios();
 }
 
+// salva as cidades no navegador (localStorage)
 function salvarCidades() {
     try {
         localStorage.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify(estado.cidades));
@@ -267,19 +280,24 @@ function carregarCidadesSalvas() {
     }
 }
 
+// ---------- abas ----------
 function trocarAba(idDaAba) {
     estado.abaAtiva = idDaAba;
+    // clique nas abas
     elementos.abas.forEach((aba) => aba.classList.toggle("ativa", aba.dataset.aba === idDaAba));
     elementos.secoes.forEach((secao) => secao.classList.toggle("escondido", secao.id !== idDaAba));
 }
 
+// atualiza tudo (quando muda o ano)
 function renderizarTudo() {
     renderizarBrasil();
     renderizarEstados();
     renderizarMunicipios();
 }
 
+// ---------- eventos ----------
 function registrarEventos() {
+    // troca de ano
     elementos.selectAno.addEventListener("change", () => {
         estado.ano = Number(elementos.selectAno.value);
         renderizarTudo();
@@ -289,6 +307,7 @@ function registrarEventos() {
         aba.addEventListener("click", () => trocarAba(aba.dataset.aba));
     });
 
+    // troca de rede de ensino
     elementos.selectRedeBrasil.addEventListener("change", () => {
         estado.redeBrasil = elementos.selectRedeBrasil.value;
         renderizarBrasil();
@@ -302,6 +321,7 @@ function registrarEventos() {
         renderizarMunicipios();
     });
 
+    // clique nas siglas dos estados
     elementos.chipsUf.addEventListener("click", (evento) => {
         const chip = evento.target.closest("[data-uf]");
         if (!chip) return;
@@ -331,11 +351,13 @@ function registrarEventos() {
         buscarEstados().then((dados) => renderizarRanking(listarEstados(dados)));
     });
 
+    // busca em tempo real
     elementos.buscaRanking.addEventListener("input", () => {
         estado.textoBusca = elementos.buscaRanking.value;
         buscarEstados().then((dados) => renderizarRanking(listarEstados(dados)));
     });
 
+    // formulário de cidade
     elementos.selectUfMunicipio.addEventListener("change", () => {
         estado.ufBuscaCidade = elementos.selectUfMunicipio.value;
         elementos.mensagemMunicipio.innerHTML = "";
@@ -352,6 +374,7 @@ function registrarEventos() {
     });
 }
 
+// ---------- início ----------
 async function iniciar() {
     if (location.protocol === "file:") {
         elementos.avisoGeral.innerHTML = "Abra o projeto pelo <strong>Live Server</strong> do VS Code (botão direito no index.html &gt; Open with Live Server). Aberto com duplo clique, o navegador bloqueia a leitura dos dados.";

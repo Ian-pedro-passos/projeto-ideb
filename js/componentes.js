@@ -1,9 +1,14 @@
+// cores das linhas do gráfico
 const CORES_ETAPAS = { AI: "var(--cor-ai)", AF: "var(--cor-af)", EM: "var(--cor-em)" };
 
+// selo verde/vermelho
 function criarSelo(avaliacao) {
     return `<span class="selo ${avaliacao.classe}" title="${avaliacao.texto}">${avaliacao.icone}</span>`;
 }
 
+// ---------- gráfico (SVG) ----------
+
+// converte ano e nota em posição x/y
 function criarEscalas(largura, altura, margem, minimo, maximo) {
     const larguraUtil = largura - margem.esq - margem.dir;
     const alturaUtil = altura - margem.topo - margem.base;
@@ -13,6 +18,7 @@ function criarEscalas(largura, altura, margem, minimo, maximo) {
     };
 }
 
+// monta a linha do gráfico
 function criarCaminho(anos, valores, escalas) {
     let caminho = "";
     let canetaNoPapel = false;
@@ -28,6 +34,7 @@ function criarCaminho(anos, valores, escalas) {
     return caminho.trim();
 }
 
+// menor e maior valor do eixo y
 function calcularLimites(listasDeValores) {
     const todos = listasDeValores.flat().filter((v) => v !== null && v !== undefined);
     if (todos.length === 0) {
@@ -40,6 +47,7 @@ function calcularLimites(listasDeValores) {
     return { minimo, maximo };
 }
 
+// eixos e rótulos
 function criarEixos(escalas, limites, largura, altura, margem, anoSelecionado) {
     return `
         <line class="grafico-ano-marcado" x1="${escalas.x(anoSelecionado)}" x2="${escalas.x(anoSelecionado)}" y1="${margem.topo}" y2="${altura - margem.base}"></line>
@@ -51,6 +59,7 @@ function criarEixos(escalas, limites, largura, altura, margem, anoSelecionado) {
     `;
 }
 
+// gráfico de uma etapa (IDEB + meta)
 function criarGraficoEvolucao(indicadores, anoSelecionado) {
     const largura = 300;
     const altura = 110;
@@ -87,6 +96,7 @@ function criarGraficoEvolucao(indicadores, anoSelecionado) {
     `;
 }
 
+// gráfico com as 3 etapas
 function criarGraficoEtapas(dadosDaRede, anoSelecionado) {
     const largura = 300;
     const altura = 110;
@@ -114,12 +124,16 @@ function criarGraficoEtapas(dadosDaRede, anoSelecionado) {
     `;
 }
 
+// ---------- cards ----------
+
+// barra de 0 a 10 com a marca da meta
 function criarBarra(ideb, meta, classe) {
     const largura = ideb === null ? 0 : ideb * 10;
     const marcaMeta = meta === null ? "" : `<i class="barra-meta" style="left:${meta * 10}%" title="Meta: ${formatarNota(meta)}"></i>`;
     return `<div class="barra"><span class="barra-valor ${classe}" style="width:${largura}%"></span>${marcaMeta}</div>`;
 }
 
+// card grande (aba Panorama Brasil)
 function criarCardEtapa(etapa, indicadores, ano) {
     if (!indicadores) {
         return `
@@ -162,6 +176,7 @@ function criarCardEtapa(etapa, indicadores, ano) {
     `;
 }
 
+// linha de cada etapa dentro do card de comparação
 function criarLinhaEtapa(etapa, indicadores, ano, ehMaior) {
     const ideb = idebNoAno(indicadores, ano);
     const meta = metaNoAno(indicadores, ano);
@@ -180,6 +195,7 @@ function criarLinhaEtapa(etapa, indicadores, ano, ehMaior) {
     `;
 }
 
+// card de comparação (estado ou cidade)
 function criarCardComparacao(opcoes) {
     const { titulo, subtitulo, dadosDaRede, ano, maiores, idRemover } = opcoes;
 
@@ -241,6 +257,7 @@ function criarCardComparacao(opcoes) {
     `;
 }
 
+// quantos estados atingiram a meta
 function criarCardResumo(etapa, resumo) {
     if (resumo.total === 0) {
         return `
@@ -266,6 +283,7 @@ function criarCardResumo(etapa, resumo) {
     `;
 }
 
+// linha da tabela de ranking
 function criarLinhaRanking(item) {
     const avaliacao = avaliarMeta(item.ideb, item.meta);
     return `

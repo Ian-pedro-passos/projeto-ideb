@@ -1,3 +1,4 @@
+/* cores */
 :root {
     --cor-fundo: #f3f5f9;
     --cor-superficie: #ffffff;
@@ -22,6 +23,7 @@
     --sombra: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 14px rgba(16, 24, 40, 0.06);
 }
 
+/* geral */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -61,6 +63,7 @@ a {
     font-size: 0.85rem;
 }
 
+/* cabeçalho e abas */
 .topo {
     background: linear-gradient(135deg, var(--cor-primaria-escura), var(--cor-primaria));
     color: #fff;
@@ -151,6 +154,7 @@ a {
     color: var(--cor-primaria-escura);
 }
 
+/* layout */
 .conteudo {
     max-width: 1200px;
     width: 100%;
@@ -226,6 +230,7 @@ button:focus-visible {
     padding: 20px;
 }
 
+/* cards */
 .card-etapa,
 .card-comparacao,
 .card-resumo {
@@ -238,6 +243,7 @@ button:focus-visible {
     animation: aparecer 0.35s ease;
 }
 
+/* card verde ou vermelho conforme a meta */
 .card-etapa.ok,
 .card-comparacao.ok {
     border-top-color: var(--cor-ok);
@@ -436,6 +442,7 @@ button:focus-visible {
     font-weight: 700;
 }
 
+/* selo verde/vermelho */
 .selo {
     width: 34px;
     height: 34px;
@@ -457,6 +464,7 @@ button:focus-visible {
 .selo.ok { background: var(--cor-ok); }
 .selo.erro { background: var(--cor-erro); }
 
+/* barra da nota */
 .barra {
     position: relative;
     height: 10px;
@@ -495,6 +503,7 @@ button:focus-visible {
     border-radius: 0;
 }
 
+/* gráfico */
 .grafico {
     width: 100%;
     height: auto;
@@ -576,6 +585,7 @@ button:focus-visible {
     padding: 16px 0;
 }
 
+/* siglas dos estados */
 .chips {
     display: flex;
     flex-wrap: wrap;
@@ -608,6 +618,7 @@ button:focus-visible {
     color: #fff;
 }
 
+/* ranking */
 .painel-topo {
     display: flex;
     justify-content: space-between;
@@ -706,6 +717,7 @@ button:focus-visible {
     margin-left: 4px;
 }
 
+/* busca de cidade */
 .busca-municipio {
     display: flex;
     gap: 10px;
@@ -733,6 +745,7 @@ button:focus-visible {
     background: var(--cor-primaria-escura);
 }
 
+/* aba Sobre */
 .texto h3 {
     margin: 6px 0 8px;
 }
@@ -782,6 +795,7 @@ button:focus-visible {
     color: var(--cor-primaria);
 }
 
+/* mensagens */
 .mensagem {
     padding: 12px 16px;
     border-radius: 10px;
@@ -837,6 +851,7 @@ button:focus-visible {
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* celular */
 @media (max-width: 600px) {
     .topo-conteudo {
         padding: 18px 16px 12px;
