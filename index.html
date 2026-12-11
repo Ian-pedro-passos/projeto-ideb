@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indicador IDEB — Qualidade da Educação</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="topo-conteudo">
+            <div class="marca">
+                <span class="marca-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-7 9.18v4L12 20l7-3.82v-4L12 16l-7-3.82Z"/></svg>
+                </span>
+                <div>
+                    <h1>Indicador de Qualidade da Educação</h1>
+                    <p class="subtitulo">Compare o IDEB de estados e cidades e veja quem atingiu a meta do MEC</p>
+                </div>
+            </div>
+
+            <label class="filtro-ano">
+                <span>Ano do IDEB</span>
+                <select id="select-ano"></select>
+            </label>
+        </div>
+
+        <nav class="abas" aria-label="Seções">
+            <button class="aba ativa" data-aba="aba-brasil">Panorama Brasil</button>
+            <button class="aba" data-aba="aba-estados">Comparar estados</button>
+            <button class="aba" data-aba="aba-municipios">Comparar cidades</button>
+            <button class="aba" data-aba="aba-sobre">Sobre o IDEB</button>
+        </nav>
+    </header>
+
+    <main class="conteudo">
+
+        <div id="aviso-geral" class="mensagem erro escondido"></div>
+
+        <section id="aba-brasil" class="secao">
+            <div class="secao-cabecalho">
+                <div>
+                    <h2>Panorama do Brasil</h2>
+                    <p class="dica">IDEB nacional por etapa de ensino, comparado com a meta do MEC.</p>
+                </div>
+                <label class="filtro">
+                    <span>Rede de ensino</span>
+                    <select id="select-rede-brasil">
+                        <option value="Total">Todas (pública + privada)</option>
+                        <option value="Pública">Pública</option>
+                        <option value="Estadual">Estadual</option>
+                        <option value="Municipal">Municipal</option>
+                        <option value="Privada">Privada</option>
+                    </select>
+                </label>
+            </div>
+
+            <div id="cards-brasil" class="grade-3"></div>
+
+            <h3 class="titulo-bloco">Quantos estados atingiram a meta?</h3>
+            <div id="resumo-estados" class="grade-3"></div>
+        </section>
+
+        <section id="aba-estados" class="secao escondido">
+            <div class="secao-cabecalho">
+                <div>
+                    <h2>Comparar estados</h2>
+                    <p class="dica">Clique nas siglas para escolher até 4 estados.</p>
+                </div>
+                <label class="filtro">
+                    <span>Rede de ensino</span>
+                    <select id="select-rede-estados">
+                        <option value="Total">Todas (pública + privada)</option>
+                        <option value="Pública">Pública</option>
+                        <option value="Estadual">Estadual</option>
+                        <option value="Privada">Privada</option>
+                    </select>
+                </label>
+            </div>
+
+            <div id="chips-uf" class="chips"></div>
+
+            <div id="cards-estados" class="grade-comparacao"></div>
+
+            <div class="painel">
+                <div class="painel-topo">
+                    <h3>Ranking dos estados</h3>
+                    <div class="painel-controles">
+                        <div id="botoes-etapa-ranking" class="botoes-grupo"></div>
+                        <input type="search" id="busca-ranking" placeholder="Filtrar estado...">
+                    </div>
+                </div>
+                <div class="tabela-rolagem">
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Estado</th>
+                                <th>IDEB</th>
+                                <th class="col-barra">Nota (0 a 10)</th>
+                                <th>Meta</th>
+                                <th>Diferença</th>
+                                <th>Situação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpo-ranking"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="aba-municipios" class="secao escondido">
+            <div class="secao-cabecalho">
+                <div>
+                    <h2>Comparar cidades</h2>
+                    <p class="dica">Escolha o estado, digite o nome da cidade e adicione à comparação (até 4).</p>
+                </div>
+                <label class="filtro">
+                    <span>Rede de ensino</span>
+                    <select id="select-rede-municipios">
+                        <option value="Pública">Pública (estadual + municipal)</option>
+                        <option value="Municipal">Municipal</option>
+                        <option value="Estadual">Estadual</option>
+                    </select>
+                </label>
+            </div>
+
+            <form id="form-municipio" class="busca-municipio">
+                <select id="select-uf-municipio" aria-label="Estado"></select>
+                <input type="text" id="input-municipio" list="lista-municipios"
+                       placeholder="Digite o nome da cidade..." autocomplete="off">
+                <datalist id="lista-municipios"></datalist>
+                <button type="submit" id="btn-adicionar">Adicionar</button>
+            </form>
+            <div id="mensagem-municipio"></div>
+
+            <div id="cards-municipios" class="grade-comparacao"></div>
+        </section>
+
+        <section id="aba-sobre" class="secao escondido">
+            <h2>O que é o IDEB?</h2>
+            <div class="grade-2">
+                <article class="painel texto">
+                    <h3>Índice de Desenvolvimento da Educação Básica</h3>
+                    <p>Criado pelo INEP em 2007, o IDEB mede a qualidade do ensino em uma escala de <strong>0 a 10</strong>.
+                       É calculado a cada dois anos juntando duas informações:</p>
+                    <div class="formula">IDEB = <span>N</span> × <span>P</span></div>
+                    <ul>
+                        <li><strong>N</strong> — nota média padronizada dos alunos no <strong>SAEB</strong> (prova de Matemática e Língua Portuguesa), de 0 a 10.</li>
+                        <li><strong>P</strong> — indicador de rendimento: a taxa de <strong>aprovação</strong> (de 0 a 1).</li>
+                    </ul>
+                    <p>Ou seja: não adianta só aprovar todo mundo nem só ter alunos com nota alta. A escola precisa
+                       ensinar bem <em>e</em> evitar reprovação e abandono.</p>
+                </article>
+                <article class="painel texto">
+                    <h3>Etapas avaliadas</h3>
+                    <ul>
+                        <li><strong>Anos Iniciais</strong> — 1º ao 5º ano do Ensino Fundamental (escola primária).</li>
+                        <li><strong>Anos Finais</strong> — 6º ao 9º ano do Ensino Fundamental.</li>
+                        <li><strong>Ensino Médio</strong> — 1ª à 3ª série (escola secundária).</li>
+                    </ul>
+                    <h3>Metas do MEC</h3>
+                    <p>Cada escola, cidade e estado recebeu metas próprias de 2007 a 2021 (1º ciclo de metas).
+                       O objetivo era o Brasil chegar a <strong>6,0</strong> nos Anos Iniciais em 2021 — nível de países desenvolvidos.</p>
+                    <p>O 1º ciclo terminou em 2021 e o novo ciclo ainda está em definição. Por isso, para <strong>2023</strong>
+                       comparamos o resultado com a <strong>última meta oficial (2021)</strong>.</p>
+                </article>
+                <article class="painel texto">
+                    <h3>Como ler os cards</h3>
+                    <ul class="legenda">
+                        <li><span class="selo ok"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/></svg></span> IDEB maior ou igual à meta: <strong>atingiu</strong>.</li>
+                        <li><span class="selo erro"><svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4Z"/></svg></span> IDEB menor que a meta: <strong>não atingiu</strong>.</li>
+                        <li><span class="selo neutro">–</span> Sem nota ou sem meta naquele ano.</li>
+                    </ul>
+                    <p>No gráfico pequeno, a linha cheia é o IDEB ao longo dos anos e a linha tracejada é a meta.</p>
+                </article>
+                <article class="painel texto">
+                    <h3>De onde vêm os dados</h3>
+                    <p>Planilhas oficiais de resultados do IDEB 2023 publicadas pelo
+                       <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados" target="_blank" rel="noopener">INEP</a>
+                       (Brasil, regiões, estados e os 5.570 municípios). Convertemos as planilhas para arquivos JSON
+                       que o site consulta como uma API.</p>
+                    <p class="dica">Fonte: MEC/INEP — Resultados do IDEB 2005 a 2023.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        Fonte dos dados: MEC/INEP — IDEB 2005–2023 · Projeto Integrador — HTML, CSS e JavaScript
+    </footer>
+
+    <script src="js/util.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/componentes.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
